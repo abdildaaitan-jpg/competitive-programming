@@ -36,24 +36,25 @@ void solve() {
     cin >> n >> k;
     vector < int > a(n);
     for (int &i: a) cin >> i;
-    
     sort(all(a));
+
+    int ans = 0;
     if (k == 0) {
-        cout << 1;
-        return;
+        ans = a[0] - 1;
     }
-    try {
-        if (a[k - 1] + 2 <= a[k]) {
-            cout << a[k - 1] + 1;
-        }
-        else {
-            cout << -1;
-        }
+    else {
+        ans = a[k - 1];
     }
-    catch (out_of_range) {
+
+    int cnt = 0;
+    for (int i: a) if (ans >= i) cnt++;
+
+    if (cnt != k || !(ans >= 1 && ans <= 1000000000)) {
         cout << -1;
     }
-    for (int i: a) cout << i << ' ';
+    else {
+        cout << ans;
+    }
 }
 
 signed main() {
