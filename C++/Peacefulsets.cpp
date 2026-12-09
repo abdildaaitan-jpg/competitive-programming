@@ -31,29 +31,34 @@ int binpow(int a, int b) {
 void up(int &x, int y) { x = max(x, y); return; }
 void down(int &x, int y) { x = min(x, y); return; }
 
-vector < int > dp(2001, 1);
+vector < vector < int >> dp(2001, vector < int > (2001, 0)), def(dp);
 
 void solve() {
     int n;
     cin >> n;
-    cout << dp[n] << '\n';
+    cout << def[n][n];
 }
 
 signed main() {
     freopen("peacefulsets.in", "r", stdin);
     freopen("peacefulsets.out", "w", stdout);
     ios::sync_with_stdio(false); cin.tie(nullptr);
-    
-    for (int i = 1; i <= 2000; i++) {
-        for (int j = i * 3; j <= 2000; j++) {
-            dp[j]++;
-        }
 
-        int l = 1, r = i - 1;
-        while (l * 2 <= r) {
-            for (int s = 4; s <= 1000; s *= 2)
-            for (int j = r * (s - 1) + l; j <= 2000; j++) dp[j]++;
-            l++; r--;
+    for (int i = 1; i <= 2000; i++) {
+        int cur = 0;
+
+        for (int j = 1; j <= 2000; j++) {
+            if (i == j) { 
+                dp[i][j] = 1;  def[i][j] = cur + 1;  cur++;
+                pofik; 
+            }
+            
+            if (i > j && j >= 2) {
+                dp[i][j] = def[i - j][j / 2];
+                cur += dp[i][j];
+            } 
+
+            def[i][j] = cur;
         }
     }
     
