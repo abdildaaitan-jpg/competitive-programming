@@ -48,7 +48,7 @@ void bfs(int st) {
                 q.push(to);
                 parents[to] = v;
             }
-            else if (to != parents[to]) {
+            else if (to != parents[v]) {
                 cycle = 1;
             }
         }
