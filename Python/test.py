@@ -1,0 +1,1 @@
+print("Hello, Wharton 2027!")
