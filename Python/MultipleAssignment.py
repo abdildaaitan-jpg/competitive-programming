@@ -6,7 +6,7 @@ a, b, c = "W", "R", "T"
 print(a, b, c, sep = "::", end = "!") # W::R::T!
 
 
-# -------------- Simple Swaping Values --------------
+# -------------- Simple Swapping Values --------------
 a, b = 2, 5
 print(a, b) # 2 5
 
