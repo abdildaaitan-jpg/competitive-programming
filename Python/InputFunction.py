@@ -1,0 +1,11 @@
+player_name = input("Enter the player name: ")
+team_name = input("Enter the team name: ")
+passing_yards = int(input("Enter the passing yards: "))
+touchdowns = int(input("Enter the touchdowns: "))
+completion_rate = float(input("Enter the completion rate: "))
+
+print("Player name:", player_name)
+print("Team name:", team_name)
+print("Passing yards:", passing_yards)
+print("Touchdowns:", touchdowns)
+print("Completion rate:", completion_rate)
